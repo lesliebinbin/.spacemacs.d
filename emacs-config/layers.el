@@ -52,7 +52,10 @@ This function should only modify configuration layer settings."
      llm-client
      git
      helm
-     markdown
+     (markdown
+      :variables
+      markdown-live-preview-engine 'vmd
+      )
      multiple-cursors
      (org
       :variables
