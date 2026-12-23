@@ -1,0 +1,22 @@
+#+TITLE: Agent Shell LaTeX Math Rendering
+
+* Enable LaTeX math rendering in agent-shell buffers
+
+Uses ~agent-shell-math-renderer~ (backed by ~latex-to-svg-backend~ with
+~latex~ + ~dvisvgm~) to render inline and display LaTeX equations as
+theme-aware, zoom-aware SVGs while preserving raw LaTeX for copy/save.
+
+#+begin_src emacs-lisp :tangle yes
+;; -*- mode: emacs-lisp; lexical-binding: t -*-
+
+(add-hook 'agent-shell-mode-hook #'agent-shell-math-renderer-mode)
+
+(with-eval-after-load 'agent-shell-math-renderer
+  ;; Re-tint equations on theme switch and rescale on frame font change.
+  (add-hook 'enable-theme-functions
+            #'agent-shell-math-renderer-on-appearance-change)
+  (add-hook 'after-setting-font-hook
+            #'agent-shell-math-renderer-on-appearance-change)
+  ;; Render math in submitted prompts as well as agent responses.
+  (setq agent-shell-math-renderer-render-submitted-prompts t))
+#+end_src

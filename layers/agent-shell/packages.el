@@ -6,6 +6,8 @@
     (shell-maker :location (recipe :fetcher github :repo "xenodium/shell-maker"))
     (acp         :location (recipe :fetcher github :repo "xenodium/acp.el"))
     (agent-shell :location (recipe :fetcher github :repo "lesliebinbin/agent-shell"))
+    latex-to-svg-backend
+    agent-shell-math-renderer
     ))
 
 (defun agent-shell/init-shell-maker ()
@@ -26,3 +28,12 @@
     :config
     )
   )
+
+(defun agent-shell/init-latex-to-svg-backend ()
+  (use-package latex-to-svg-backend
+    :defer t))
+
+(defun agent-shell/init-agent-shell-math-renderer ()
+  (use-package agent-shell-math-renderer
+    :defer t
+    :after (agent-shell latex-to-svg-backend)))
